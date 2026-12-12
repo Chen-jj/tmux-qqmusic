@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+cd "$ROOT"
+for script in qqmusic.tmux install.sh run_tests scripts/*.sh; do
+  bash -n "$script"
+done
+node --check scripts/decode.js
+node --check vendor/qrc-decoder.cjs
+node --check vendor/pako.cjs
+python3 -m unittest discover -s tests -v
+if command -v shellcheck >/dev/null 2>&1; then
+  shellcheck -x qqmusic.tmux install.sh run_tests scripts/*.sh
+fi
+git diff --check
