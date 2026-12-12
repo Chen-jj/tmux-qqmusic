@@ -12,10 +12,13 @@ jobs:
     name: Regression (${{ matrix.os }}, Python ${{ matrix.python }})
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
+          - os: ubuntu-22.04
             python: '3.9'
+          - os: ubuntu-latest
+            python: '3.13'
           - os: macos-latest
             python: '3.13'
     steps:
